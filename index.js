@@ -3,6 +3,7 @@ const app = express();
 const config = require("./config");
 const cors = require("cors");
 const router = require("./router");
+require("./cron/cleanTemp"); //引入定时任务
 
 //设置静态资源目录
 app.use("/public", express.static(__dirname + "/public"));

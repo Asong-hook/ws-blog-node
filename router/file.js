@@ -27,7 +27,7 @@ router.post(
   async (req, res) => {
     const file = req.file;
 
-    const fileId = "temp_" + uuidv4(); // 临时 ID
+    const fileId = uuidv4(); // 临时 ID
     const ext = path.extname(file.originalname);
     const newFileName = `${fileId}${ext}`; // temp_xxx.png
     const originalName = Buffer.from(file.originalname, "latin1").toString(
